@@ -7,13 +7,7 @@ def my_solution(file):
     displacement = 0
 
     for instruction in program:
-        step = (0 if instruction == 'r' else
-                1 if instruction == 'o' else
-                2 if instruction == 'y' else
-                3 if instruction == 'g' else
-                4 if instruction == 'b' else
-                5 if instruction == 'v' else
-                -1)
+        step = 'roygbv'.index(instruction)
 
         if pos < step:
             displacement += step - pos
@@ -24,20 +18,13 @@ def my_solution(file):
 
     print(f'part 1: {displacement}')
 
-    program = open(file, 'r').read().strip()
     pos = 0
     displacement = 0
     key = 'rvbgyo'
     program = sorted(program, key = lambda instruction: key.index(instruction))
 
     for instruction in program:
-        step = (0 if instruction == 'r' else
-                1 if instruction == 'o' else
-                2 if instruction == 'y' else
-                3 if instruction == 'g' else
-                4 if instruction == 'b' else
-                5 if instruction == 'v' else
-                -1)
+        step = 'roygbv'.index(instruction)
 
         if pos < step:
             displacement += step - pos
