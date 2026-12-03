@@ -45,8 +45,11 @@ def my_solution(file):
 
 def reddit_solution(file):
     start = time.perf_counter()
-    print(f'')
-    print(f'')
+    T = {(x,y) for x,r in enumerate(open(file))
+           for y,c in enumerate(r) if c == '#'}
+    S = [ a==c for a,b in T for c,d in T-{(a,b)}
+            if {(a+d-b,b+a-c), (c+d-b,d+a-c)}<T]
+    print(f'{sum(S)//2}\n{len(S)//4}')
     print(f'{(time.perf_counter() - start) * 1000:.6f} ms')
 
 file = 'day-3.input'
