@@ -16,7 +16,7 @@ def my_solution(file):
 
         pos = step
 
-    print(f'part 1: {displacement}')
+    print(f'{displacement}')
 
     pos = 0
     displacement = 0
@@ -33,7 +33,7 @@ def my_solution(file):
 
         pos = step
 
-    print(f'part 2: {displacement}')
+    print(f'{displacement}')
     print(f'{(time.perf_counter() - start) * 1000:.6f} ms')
 
 def reddit_solution(file):
