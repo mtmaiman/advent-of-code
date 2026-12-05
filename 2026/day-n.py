@@ -1,3 +1,4 @@
+import sys
 import time
 
 def my_solution(file):
@@ -12,7 +13,8 @@ def reddit_solution(file):
     print(f'')
     print(f'{(time.perf_counter() - start) * 1000:.6f} ms')
 
-file = 'day-n.input'
-my_solution(file)
-print('')
-reddit_solution(file)
+if __name__ == '__main__':
+    file = sys.argv[1] if len(sys.argv) > 1 else ''
+    my_solution(file)
+    print('')
+    reddit_solution(file)
